@@ -1,0 +1,135 @@
+{
+  "slug": "protolab-plugin-v1-0",
+  "title": "ProtoLab Plugin v1.0",
+  "goal": "Ship a polished, installable Claude Code plugin that packages AI development team patterns: specialized agents, quality gates, and structured workflows. Make it the reference implementation for our consulting pitch.",
+  "status": "approved",
+  "milestones": [
+    {
+      "number": 1,
+      "slug": "01-polish-quality",
+      "title": "Polish & Quality",
+      "description": "Refine agent prompts, test all components, fix issues discovered during dogfooding",
+      "phases": [
+        {
+          "number": 1,
+          "name": "dogfood-all-5-agents-on-a-real-codebase",
+          "title": "Dogfood all 5 agents on a real codebase",
+          "description": "Use each agent (architect, reviewer, debugger, researcher, guardian) on the Automaker codebase. Document what works, what doesn't, and what needs tuning in the prompts.",
+          "filesToModify": [
+            "agents/architect.md",
+            "agents/reviewer.md",
+            "agents/debugger.md",
+            "agents/researcher.md",
+            "agents/guardian.md"
+          ],
+          "acceptanceCriteria": [
+            "Each agent tested on real code",
+            "Issues documented",
+            "Prompt improvements identified"
+          ],
+          "complexity": "medium"
+        },
+        {
+          "number": 2,
+          "name": "dogfood-all-5-commands",
+          "title": "Dogfood all 5 commands",
+          "description": "Run each command (/review, /plan, /debug, /standup, /retro) against real projects. Verify dynamic context injection works, arguments pass correctly, and output format is useful.",
+          "filesToModify": [
+            "commands/review.md",
+            "commands/plan.md",
+            "commands/debug.md",
+            "commands/standup.md",
+            "commands/retro.md"
+          ],
+          "acceptanceCriteria": [
+            "Each command tested",
+            "$ARGUMENTS substitution works",
+            "Dynamic context (!`cmd`) works",
+            "Output is actionable"
+          ],
+          "complexity": "medium"
+        },
+        {
+          "number": 3,
+          "name": "test-hooks-on-multiple-platforms",
+          "title": "Test hooks on multiple platforms",
+          "description": "Verify the safety hook works on macOS and Linux. Test that jq dependency is handled gracefully. Ensure hooks don't interfere with normal workflows.",
+          "filesToModify": [
+            "hooks/hooks.json",
+            "hooks/scripts/block-dangerous.sh"
+          ],
+          "acceptanceCriteria": [
+            "Hook blocks rm -rf /",
+            "Hook allows normal commands",
+            "Graceful degradation without jq"
+          ],
+          "complexity": "small"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "number": 2,
+      "slug": "02-distribution",
+      "title": "Distribution",
+      "description": "Package for distribution via marketplace, add documentation, create GitHub repo",
+      "phases": [
+        {
+          "number": 1,
+          "name": "create-github-repository",
+          "title": "Create GitHub repository",
+          "description": "Push to GitHub as automaker-dev/protolab (or similar). Set up branch protection, license, and basic CI.",
+          "filesToModify": [],
+          "acceptanceCriteria": [
+            "Repo created on GitHub",
+            "Initial push complete",
+            "License file present"
+          ],
+          "complexity": "small"
+        },
+        {
+          "number": 2,
+          "name": "create-marketplace-entry",
+          "title": "Create marketplace entry",
+          "description": "Create a plugin marketplace that can serve ProtoLab for installation via claude plugin install. Follow the marketplace spec from Claude Code docs.",
+          "filesToModify": [],
+          "acceptanceCriteria": [
+            "Marketplace directory created",
+            "Plugin installable via marketplace",
+            "Version management working"
+          ],
+          "complexity": "medium"
+        },
+        {
+          "number": 3,
+          "name": "write-usage-documentation",
+          "title": "Write usage documentation",
+          "description": "Create README with installation instructions, component overview, usage examples for each command and agent, and configuration guide.",
+          "filesToModify": [],
+          "acceptanceCriteria": [
+            "README covers all components",
+            "Installation instructions work",
+            "Examples are runnable"
+          ],
+          "complexity": "medium"
+        }
+      ],
+      "status": "pending"
+    }
+  ],
+  "prd": {
+    "situation": "Claude Code users work alone. They have no team dynamics, accountability, or quality gates. When Claude finishes a task, nobody reviews it. When it writes code, nobody formats it. When it makes a mistake, nothing catches it. The plugin ecosystem is new and there are very few quality plugins available.",
+    "problem": "Solo developers using Claude Code lack the team-based patterns (code review, architecture planning, security audits, debugging workflows) that make professional teams effective. There's no easy way to get these patterns without building them from scratch.",
+    "approach": "Create a Claude Code plugin called ProtoLab that packages a virtual AI development team: 5 specialized subagents (architect, reviewer, debugger, researcher, guardian), 5 workflow commands (/review, /plan, /debug, /standup, /retro), 3 model-invoked skills (code-patterns, security-check, test-coverage), and safety hooks. All agents have persistent memory so they build institutional knowledge over time.",
+    "results": "Users install one plugin and get: proactive code review after every change, architecture planning with trade-offs, structured debugging, security scanning, and quality gates. Each agent remembers the codebase across sessions. The plugin becomes our consulting demo piece and first external product.",
+    "constraints": [
+      "Pure markdown and shell scripts only — no compiled code, no npm dependencies",
+      "Must work with any codebase, not just TypeScript/JavaScript",
+      "Hooks must be conservative — don't break existing workflows",
+      "Agent prompts must be high quality — this is the product",
+      "Must be installable via claude --plugin-dir for testing"
+    ]
+  },
+  "createdAt": "2026-02-06T22:29:32.188Z",
+  "updatedAt": "2026-02-06T22:29:32.188Z"
+}
