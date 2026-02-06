@@ -1,0 +1,28 @@
+{
+  "description": "ProtoLab quality gates and safety hooks",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/block-dangerous.sh",
+            "statusMessage": "Checking command safety..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Context was compacted. If you have agent memory, consult it for important patterns, decisions, and codebase knowledge before continuing.'"
+          }
+        ]
+      }
+    ]
+  }
+}

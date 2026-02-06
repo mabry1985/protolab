@@ -1,0 +1,18 @@
+{
+  "name": "protolab",
+  "version": "0.1.0",
+  "description": "Your AI development team in a Claude Code plugin. Specialized agents, quality gates, and structured workflows for shipping better code.",
+  "author": {
+    "name": "Automaker"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "code-review",
+    "architecture",
+    "debugging",
+    "security",
+    "quality",
+    "orchestration"
+  ]
+}
